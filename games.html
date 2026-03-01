@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Favorite Games</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(120deg, #ff6a00 0%, #ee0979 100%);
+        margin: 0;
+        padding: 0;
+        color: #2d2d2d;
+    }
+    .page-table {
+        width: 92%;
+        margin: 32px auto;
+        border: 0;
+        background: rgba(255,255,255,0.97);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(238,9,121,0.18), 0 2px 8px rgba(255,106,0,0.12);
+    }
+    .nav-table { width: 100%; border-collapse: collapse; }
+    .nav-table td {
+        padding: 16px;
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+        background: linear-gradient(90deg, #ee0979 0%, #ff6a00 100%);
+        border-right: 2px solid #fff3e0;
+        color: #fff;
+        letter-spacing: 1px;
+        transition: background 0.3s;
+    }
+    .nav-table td:last-child { border-right: none; }
+    .nav-table td a {
+        text-decoration: none;
+        color: #fff;
+        display: block;
+        transition: color 0.2s;
+    }
+    .nav-table td:hover, .nav-table td.active {
+        background: linear-gradient(90deg, #ff6a00 0%, #ee0979 100%);
+        color: #fffde4;
+    }
+    .main-content {
+        background: linear-gradient(120deg, #fffde4 0%, #ff6a00 100%);
+        padding: 36px;
+    }
+    .box {
+        background: linear-gradient(120deg, #ee0979 0%, #fffde4 100%);
+        padding: 24px;
+        border-radius: 18px;
+        box-shadow: 0 4px 16px rgba(238,9,121,0.10);
+        animation: fadeIn 0.6s ease;
+        margin-bottom: 28px;
+        border: 2px solid #ff6a00;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    h2 {
+        color: #ee0979;
+        margin-bottom: 18px;
+        font-size: 2rem;
+        letter-spacing: 1px;
+        text-shadow: 0 2px 8px #ff6a0044;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+        line-height: 1.8;
+    }
+    .game-item {
+        padding: 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.3s, color 0.3s;
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+        background: #fffde4;
+        color: #ee0979;
+        border: 2px solid #ff6a00;
+        box-shadow: 0 1px 4px #ee097944;
+    }
+    .game-item:hover {
+        background-color: #ff6a00;
+        color: #fffde4;
+    }
+    .game-item.active {
+        background-color: #ee0979;
+        color: #fffde4;
+        font-weight: bold;
+        border: 2px solid #ff6a00;
+    }
+    .desc {
+        display: none;
+        padding: 14px;
+        border-radius: 12px;
+        background-color: #ff6a00;
+        color: #fffde4;
+        animation: fadeIn 0.4s ease;
+        font-weight: bold;
+        margin-top: 8px;
+        box-shadow: 0 2px 8px #ee097944;
+    }
+    footer {
+        background: linear-gradient(90deg, #ee0979 0%, #ff6a00 100%);
+        text-align: center;
+        padding: 18px;
+        font-weight: bold;
+        color: #fffde4;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        border-top: 2px solid #ff6a00;
+    }
+    @media screen and (max-width:900px) {
+        .main-content table tr { display: block; }
+        .box { margin-bottom: 20px; }
+        .main-content { padding: 12px; }
+    }
+</style>
+</head>
+
+<body>
+
+<table class="page-table">
+
+<tr>
+<td colspan="2">
+<table class="nav-table">
+<tr>
+<td><a href="home.html">HOME</a></td>
+<td><a href="contact.html">CONTACT</a></td>
+<td class="active"><a href="games.html">HOBBY</a></td>
+<td><a href="about.html">ABOUT</a></td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan="2" class="main-content">
+<table width="100%" cellspacing="20">
+<tr>
+
+<td width="50%" valign="top" class="main-content">
+<div class="box">
+<h2>🎮 Favorite Games</h2>
+<ul>
+<li class="game-item active" onclick="showGame('ml', this)">🔥 Mobile Legends</li>
+<li class="game-item" onclick="showGame('cod', this)">🔫 Call of Duty</li>
+<li class="game-item" onclick="showGame('basketball', this)">🏀 Basketball</li>
+</ul>
+</div>
+</td>
+
+<td width="50%" valign="top">
+<div class="box">
+<h2>📖 Game Description</h2>
+
+<div id="ml" class="desc" style="display:block;">
+<b>Mobile Legends</b> – A fast-paced MOBA game where teamwork and strategy matter.
+</div>
+
+<div id="cod" class="desc">
+<b>Call of Duty</b> – Action-packed shooting game with intense battles.
+</div>
+
+<div id="basketball" class="desc">
+<b>Basketball</b> – A dynamic team sport focused on skill, strategy, and athleticism.
+</div>
+
+</div>
+</td>
+
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan="2">
+<footer>
+© 2026 Kyle Brian Primne.
+</footer>
+</td>
+</tr>
+
+</table>
+
+
+<script>
+function showGame(id, element) {
+    let descs = document.querySelectorAll('.desc');
+    descs.forEach(d => d.style.display = "none");
+
+    document.getElementById(id).style.display = "block";
+
+    let games = document.querySelectorAll('.game-item');
+    games.forEach(g => g.classList.remove('active'));
+
+    element.classList.add('active');
+}
+</script>
+
+</body>
+</html>
